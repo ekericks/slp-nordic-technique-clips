@@ -44,7 +44,7 @@ h2{font-size:72px}
 .cover .wrap{position:absolute;left:128px;top:200px;width:1100px}
 .cover h1{margin:28px 0 40px}
 .cover p.lead{font-size:34px;line-height:1.35;color:var(--mist);max-width:980px}
-.lineup{position:absolute;left:1312px;top:200px;width:480px;display:flex;flex-direction:column;gap:20px}
+.lineup{position:absolute;left:1312px;top:170px;width:480px;display:flex;flex-direction:column;gap:20px}
 .lineup div{background:rgba(220,228,245,.08);border-left:8px solid var(--sky);border-radius:12px;padding:22px 28px}
 .lineup .big{font-size:44px}
 .lineup p{font-size:24px;color:var(--mist);margin-top:6px}
@@ -98,7 +98,7 @@ h2{font-size:72px}
 <script src="https://www.youtube.com/iframe_api"></script>
 <script>
 {
-const MEN='5nu-rZpAnSI', WOMEN='2lEGT4MvjHA';
+const MEN='5nu-rZpAnSI', WOMEN='2lEGT4MvjHA', MASS='85d6JMvTMDY';
 const clips=[
   {key:'ree',name:'Andreas Fjorden Ree',bib:60,race:"Men's 10 km classic · Ruka 2026",vid:MEN,start:3828,end:3867,
    view:'Side-on camera on the main climb, then head-on.',
@@ -108,7 +108,8 @@ const clips=[
    cues:['Nose, knee, toe over the glide ski','Full weight transfer every stride','Upper body forward and quiet']},
   {key:'andersson',name:'Ebba Andersson',bib:40,race:"Women's 10 km classic · Ruka 2026",vid:WOMEN,start:3350,end:3379,
    view:'Same climb, from a distance, then close and head-on.',
-   cues:['Torso square and steady','Hips move ski to ski','Balanced on one ski at a time']}
+   cues:['Torso square and steady','Hips move ski to ski','Balanced on one ski at a time']},
+  {key:'sprint',name:'Finish sprint',short:'Finish sprint',race:"Men's 20 km mass start freestyle · Ruka 2026",vid:MASS,start:3457,end:3508}
 ];
 const fmt=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
 const slides=[{type:'cover'}];
@@ -120,19 +121,20 @@ stage.innerHTML=slides.map((s,i)=>{
   if(s.type==='cover') return `<section class="slide dark cover" data-i="${i}"><div class="stripe"></div>
     <div class="wrap fade"><p class="eyebrow">Classic technique · Film session</p>
     <h1>Shift your<br><span class="l2">weight</span></h1>
-    <p class="lead">Three World Cup skiers on the climbs at Ruka. Each clip loops at full speed, then at half speed. Watch the hips.</p>
-    <div class="cta"><p class="big">Ree · Karlsson · Andersson</p><p>Use ◀ ▶ or the arrow keys</p></div></div>
-    <div class="lineup fade">${clips.map(c=>`<div><p class="big">${c.name.split(' ').slice(-1)[0]} <span class="l2">#${c.bib}</span></p><p>${c.race.split(' · ')[0]}</p></div>`).join('')}</div></section>`;
+    <p class="lead">World Cup skiers at Ruka. Each clip loops at full speed, then at half speed. Watch the hips.</p>
+    <div class="cta"><p class="big">4 clips · 2 speeds</p><p>Use ◀ ▶ or the arrow keys</p></div></div>
+    <div class="lineup fade">${clips.map(c=>`<div><p class="big">${c.short||c.name.split(' ').slice(-1)[0]}${c.bib?` <span class="l2">#${c.bib}</span>`:''}</p><p>${c.race.split(' · ')[0]}</p></div>`).join('')}</div></section>`;
   if(s.type==='closing') return `<section class="slide light closing" data-i="${i}"><div class="stripe"></div>
     <div class="wrap fade"><div class="card"><img src="logo-e.png" alt="SLP-CENT-SAV Nordic Skiing logo"></div>
     <p class="eyebrow">Your turn</p><h1>Commit to<br><span class="l2">one ski</span></h1>
     <ul><li>Hips over the glide ski</li><li>Full kick, full extension</li><li>Then switch sides</li></ul>
     <p class="src">Footage: FIS Cross-Country World Cup, Ruka, via the Ski &amp; Snowboard World Cup YouTube channel.
     <a href="https://www.youtube.com/watch?v=${MEN}" target="_blank" rel="noopener">Men's race</a> ·
-    <a href="https://www.youtube.com/watch?v=${WOMEN}" target="_blank" rel="noopener">Women's race</a></p></div></section>`;
+    <a href="https://www.youtube.com/watch?v=${WOMEN}" target="_blank" rel="noopener">Women's race</a> ·
+    <a href="https://www.youtube.com/watch?v=${MASS}" target="_blank" rel="noopener">Men's mass start</a></p></div></section>`;
   const c=s.c,half=s.rate<1;
   return `<section class="slide dark" data-i="${i}"><div class="stripe"></div>
-    <div class="head fade"><div><p class="eyebrow">${c.race}</p><h2>${c.name} <span class="l2">#${c.bib}</span></h2></div>
+    <div class="head fade"><div><p class="eyebrow">${c.race}</p><h2>${c.name}${c.bib?` <span class="l2">#${c.bib}</span>`:''}</h2></div>
     <div class="right"><div class="ctrls" data-i="${i}">
       <button data-a="toggle">Pause</button><button data-a="restart">Restart</button>
       <button data-r="1">1×</button><button data-r="0.5">½×</button><button data-r="0.25">¼×</button></div>
