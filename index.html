@@ -55,14 +55,15 @@ h2{font-size:72px}
 /* clip slides */
 .head{position:absolute;left:150px;top:34px;width:1621px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
 .head .eyebrow{font-size:24px}
-.head h2{font-size:56px;margin-top:6px;white-space:nowrap}
+.head h2{font-size:54px;margin-top:6px;white-space:nowrap}
 .head .right{display:flex;align-items:center;gap:20px}
-.speed{font-family:Oswald,Impact,sans-serif;font-weight:700;font-size:40px;white-space:nowrap;text-transform:uppercase;padding:10px 32px;border-radius:999px;background:var(--ice);color:var(--navy)}
+.speed{font-family:Oswald,Impact,sans-serif;font-weight:700;font-size:34px;white-space:nowrap;text-transform:uppercase;padding:10px 32px;border-radius:999px;background:var(--ice);color:var(--navy)}
 .speed.half{background:var(--scarlet-b);color:var(--paper)}
 .player-box{position:absolute;left:150px;top:144px;width:1621px;height:912px;border-radius:12px;overflow:hidden;background:#000;box-shadow:0 0 0 6px rgba(143,176,255,.18)}
 .player-box iframe,.player-box > div{width:100%;height:100%;border:0;display:block}
-.ctrls{display:flex;gap:10px}
-.ctrls button{font:600 24px Rubik,sans-serif;color:var(--navy);background:var(--ice);border:0;border-radius:999px;padding:8px 20px;cursor:pointer}
+.ctrls{display:flex;gap:8px}
+.ctrls button{font:600 22px Rubik,sans-serif;color:var(--navy);background:var(--ice);border:0;border-radius:999px;padding:7px 15px;cursor:pointer;white-space:nowrap}
+.ctrls button.step{background:var(--mist)}
 .ctrls button.sel{background:var(--sky)}
 .ctrls button:focus-visible{outline:4px solid var(--coral);outline-offset:2px}
 
@@ -136,7 +137,9 @@ stage.innerHTML=slides.map((s,i)=>{
   return `<section class="slide dark" data-i="${i}"><div class="stripe"></div>
     <div class="head fade"><div><p class="eyebrow">${c.race}</p><h2>${c.name}${c.bib?` <span class="l2">#${c.bib}</span>`:''}</h2></div>
     <div class="right"><div class="ctrls" data-i="${i}">
-      <button data-a="toggle">Pause</button><button data-a="restart">Restart</button>
+      <button data-a="toggle" title="Play / pause (K)">Pause</button><button data-a="restart" title="Back to the clip start">Restart</button>
+      <button data-a="back10" title="Back 10 seconds (J)">−10s</button><button data-a="back5" title="Back 5 seconds (H)">−5s</button>
+      <button class="step" data-a="fprev" title="Pause and step back one frame (,)">‹ Frame</button><button class="step" data-a="fnext" title="Pause and step forward one frame (.)">Frame ›</button>
       <button data-r="1">1×</button><button data-r="0.5">½×</button><button data-r="0.25">¼×</button></div>
     <p class="speed ${half?'half':''}">${half?'½ speed':'Full speed'}</p></div></div>
     <div class="player-box"><div id="p${i}"></div></div></section>`;
@@ -162,6 +165,11 @@ function startPlayer(i){
      onStateChange:e=>{if(e.data===1){try{player.unloadModule('captions');player.unloadModule('cc')}catch(x){}}if(e.data===0){player.seekTo(s.c.start,true);player.playVideo()}
        const b=document.querySelector(`.ctrls[data-i="${i}"] [data-a=toggle]`);if(b)b.textContent=e.data===2?'Play':'Pause'}}});
 }
+const FRAME=0.04;
+function back(sec){if(!player)return;const c=slides[cur].c;player.seekTo(Math.max(c.start,player.getCurrentTime()-sec),true)}
+function step(dir){if(!player)return;const c=slides[cur].c;if(player.getPlayerState()!==2)player.pauseVideo();
+  const t=Math.min(c.end-FRAME,Math.max(c.start,player.getCurrentTime()+dir*FRAME));player.seekTo(t,true)}
+function toggle(){if(!player)return;player.getPlayerState()===1?player.pauseVideo():player.playVideo()}
 function show(i){
   stopPlayer();cur=Math.max(0,Math.min(slides.length-1,i));
   document.querySelectorAll('.slide').forEach(el=>el.classList.toggle('on',+el.dataset.i===cur));
@@ -176,13 +184,18 @@ addEventListener('keydown',e=>{
   if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(cur+1)}
   else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(cur-1)}
   else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1);
-  else if(e.key==='f')document.getElementById('fs').click();
+  else if(e.key==='f'||e.key==='F')document.getElementById('fs').click();
+  else if(slides[cur].type==='clip'){const k=e.key.toLowerCase();
+    if(k==='j')back(10);else if(k==='h')back(5);else if(k==='k')toggle();
+    else if(e.key===','){e.preventDefault();step(-1)}else if(e.key==='.'){e.preventDefault();step(1)}}
 });
 stage.addEventListener('click',e=>{
   const b=e.target.closest('.ctrls button');if(!b||!player)return;const s=slides[cur];
   if(b.dataset.r){rate=+b.dataset.r;player.setPlaybackRate(rate);markRate(cur)}
   else if(b.dataset.a==='restart'){player.seekTo(s.c.start,true);player.playVideo()}
-  else if(b.dataset.a==='toggle'){player.getPlayerState()===1?player.pauseVideo():player.playVideo()}
+  else if(b.dataset.a==='back10')back(10);else if(b.dataset.a==='back5')back(5);
+  else if(b.dataset.a==='fprev')step(-1);else if(b.dataset.a==='fnext')step(1);
+  else if(b.dataset.a==='toggle')toggle();
 });
 const h=parseInt(location.hash.slice(1));if(h>0)cur=h-1;
 show(cur);
