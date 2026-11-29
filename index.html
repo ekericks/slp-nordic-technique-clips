@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Classic Weight Shift · SLP-CENT-SAV Nordic</title>
+<title>Weight Shift · Technique Film Session · SLP-CENT-SAV Nordic</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500..700&family=Rubik:wght@400..700&display=swap" rel="stylesheet">
@@ -119,9 +119,9 @@ slides.push({type:'closing'});
 const stage=document.getElementById('stage');
 stage.innerHTML=slides.map((s,i)=>{
   if(s.type==='cover') return `<section class="slide dark cover" data-i="${i}"><div class="stripe"></div>
-    <div class="wrap fade"><p class="eyebrow">Classic technique · Film session</p>
+    <div class="wrap fade"><p class="eyebrow">Technique · Film session</p>
     <h1>Shift your<br><span class="l2">weight</span></h1>
-    <p class="lead">World Cup skiers at Ruka. Each clip loops at full speed, then at half speed. Watch the hips.</p>
+    <p class="lead">World Cup skiers at Ruka. Each clip loops at full speed, then at half speed. Watch how they are getting onto one ski.</p>
     <div class="cta"><p class="big">4 clips · 2 speeds</p><p>Use ◀ ▶ or the arrow keys</p></div></div>
     <div class="lineup fade">${clips.map(c=>`<div><p class="big">${c.short||c.name.split(' ').slice(-1)[0]}${c.bib?` <span class="l2">#${c.bib}</span>`:''}</p><p>${c.race.split(' · ')[0]}</p></div>`).join('')}</div></section>`;
   if(s.type==='closing') return `<section class="slide light closing" data-i="${i}"><div class="stripe"></div>
