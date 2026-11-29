@@ -72,9 +72,6 @@ h2{font-size:72px}
 .closing .card{display:inline-block;background:var(--paper);border-radius:12px;padding:18px 26px;box-shadow:0 8px 24px rgba(15,37,84,.15);margin-bottom:40px}
 .closing .card img{width:220px;display:block}
 .closing h1{font-size:110px;color:var(--navy);margin:24px 0 36px}
-.closing ul{list-style:none}
-.closing li{font-size:34px;line-height:1.3;margin-bottom:20px;padding-left:72px;position:relative;color:var(--ink)}
-.closing li::before{content:"✓";position:absolute;left:0;top:-6px;width:52px;height:52px;border-radius:50%;background:var(--scarlet-b);color:var(--paper);font:700 30px/52px Rubik,sans-serif;text-align:center}
 .closing .src{margin-top:40px;font-size:24px;color:#4A5570}
 .closing .src a{color:var(--royal)}
 
@@ -115,7 +112,7 @@ const clips=[
 ];
 const fmt=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
 const slides=[{type:'cover'}];
-clips.forEach(c=>{slides.push({type:'clip',c,rate:1});slides.push({type:'clip',c,rate:0.5});});
+clips.forEach(c=>slides.push({type:'clip',c,rate:1}));
 slides.push({type:'closing'});
 
 const stage=document.getElementById('stage');
@@ -123,19 +120,18 @@ stage.innerHTML=slides.map((s,i)=>{
   if(s.type==='cover') return `<section class="slide dark cover" data-i="${i}"><div class="stripe"></div>
     <div class="wrap fade"><p class="eyebrow">Technique · Film session</p>
     <h1>Shift your<br><span class="l2">weight</span></h1>
-    <p class="lead">World Cup skiers at Ruka. Each clip loops at full speed, then at half speed. Watch how they are getting onto one ski.</p>
-    <div class="cta"><p class="big">5 clips · 2 speeds</p><p>◀ ▶ slides · K pause · J −10s · H −5s · , . frame step</p></div></div>
+    <p class="lead">World Cup skiers at Ruka. Each clip loops, and the speed buttons slow it down. Watch how they are getting onto one ski.</p>
+    <div class="cta"><p class="big">5 clips</p><p>◀ ▶ slides · K pause · J −10s · H −5s · , . frame step</p></div></div>
     <div class="lineup fade">${clips.map(c=>`<div><p class="big">${c.short||c.name.split(' ').slice(-1)[0]}${c.bib?` <span class="l2">#${c.bib}</span>`:''}</p><p>${c.race.split(' · ')[0]}</p></div>`).join('')}</div></section>`;
   if(s.type==='closing') return `<section class="slide light closing" data-i="${i}"><div class="stripe"></div>
     <div class="wrap fade"><div class="card"><img src="logo-e.png" alt="SLP-CENT-SAV Nordic Skiing logo"></div>
     <p class="eyebrow">Your turn</p><h1>Commit to<br><span class="l2">one ski</span></h1>
-    <ul><li>Hips over the glide ski</li><li>Full kick, full extension</li><li>Then switch sides</li></ul>
     <p class="src">Footage: FIS Cross-Country World Cup, Ruka, via the Ski &amp; Snowboard World Cup YouTube channel.
     <a href="https://www.youtube.com/watch?v=${MEN}" target="_blank" rel="noopener">Men's race</a> ·
     <a href="https://www.youtube.com/watch?v=${WOMEN}" target="_blank" rel="noopener">Women's race</a> ·
     <a href="https://www.youtube.com/watch?v=${MASS}" target="_blank" rel="noopener">Men's mass start</a> ·
     <a href="https://www.youtube.com/watch?v=${WMASS}" target="_blank" rel="noopener">Women's mass start</a></p></div></section>`;
-  const c=s.c,half=s.rate<1;
+  const c=s.c;
   return `<section class="slide dark" data-i="${i}"><div class="stripe"></div>
     <div class="head fade"><div><p class="eyebrow">${c.race}</p><h2>${c.name}${c.bib?` <span class="l2">#${c.bib}</span>`:''}</h2></div>
     <div class="right"><div class="ctrls" data-i="${i}">
@@ -143,7 +139,7 @@ stage.innerHTML=slides.map((s,i)=>{
       <button data-a="back10" title="Back 10 seconds (J)">−10s</button><button data-a="back5" title="Back 5 seconds (H)">−5s</button>
       <button class="step" data-a="fprev" title="Pause and step back one frame (,)">‹ Frame</button><button class="step" data-a="fnext" title="Pause and step forward one frame (.)">Frame ›</button>
       <button data-r="1">1×</button><button data-r="0.5">½×</button><button data-r="0.25">¼×</button></div>
-    <p class="speed ${half?'half':''}">${half?'½ speed':'Full speed'}</p></div></div>
+    <p class="speed" data-i="${i}">Full speed</p></div></div>
     <div class="player-box"><div id="p${i}"></div></div></section>`;
 }).join('');
 
@@ -154,7 +150,8 @@ let cur=0,player=null,timer=null,apiReady=false,rate=1;
 window.onYouTubeIframeAPIReady=()=>{apiReady=true;show(cur)};
 
 function stopPlayer(){clearInterval(timer);timer=null;if(player){try{player.destroy()}catch(e){}player=null}}
-function markRate(i){document.querySelectorAll(`.ctrls[data-i="${i}"] [data-r]`).forEach(b=>b.classList.toggle('sel',+b.dataset.r===rate))}
+function markRate(i){document.querySelectorAll(`.ctrls[data-i="${i}"] [data-r]`).forEach(b=>b.classList.toggle('sel',+b.dataset.r===rate));
+  const pill=document.querySelector(`.speed[data-i="${i}"]`);if(pill){pill.textContent=rate===1?'Full speed':rate===0.5?'½ speed':'¼ speed';pill.classList.toggle('half',rate<1)}}
 function startPlayer(i){
   const s=slides[i];if(s.type!=='clip'||!apiReady)return;
   const box=document.querySelector(`.slide[data-i="${i}"] .player-box`);
