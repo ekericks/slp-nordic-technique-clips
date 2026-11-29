@@ -13,7 +13,7 @@ VOICE: coach at the front of the room; short, direct cues.
 IDEA: a team film session: each slide is one clip, looping, with the speed called out big.
 PICTURE: the looping clip itself fills most of the slide.
 COLOUR and TYPE: SLP Nordic: navy ground, paper text, sky second lines, one scarlet accent; Oswald + Rubik.
-LAYOUT: 16:9 slides scaled to the screen; clip left, cues right; footer + logo bottom.
+LAYOUT: 16:9 slides scaled to the screen; slim header row, clip as large as the slide allows.
 */
 :root{
   --navy:#0F2554;--royal:#1E4AA8;--scarlet:#C8232B;--scarlet-b:#D62B32;
@@ -53,21 +53,16 @@ h2{font-size:72px}
 .cta p{font-size:26px;color:var(--paper);margin-top:6px}
 
 /* clip slides */
-.head{position:absolute;left:128px;top:72px;width:1664px;display:flex;align-items:flex-end;justify-content:space-between}
-.head h2{font-size:68px}
-.speed{font-family:Oswald,Impact,sans-serif;font-weight:700;font-size:56px;text-transform:uppercase;padding:10px 32px;border-radius:999px;background:var(--ice);color:var(--navy)}
+.head{position:absolute;left:150px;top:34px;width:1621px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.head .eyebrow{font-size:24px}
+.head h2{font-size:56px;margin-top:6px;white-space:nowrap}
+.head .right{display:flex;align-items:center;gap:20px}
+.speed{font-family:Oswald,Impact,sans-serif;font-weight:700;font-size:40px;white-space:nowrap;text-transform:uppercase;padding:10px 32px;border-radius:999px;background:var(--ice);color:var(--navy)}
 .speed.half{background:var(--scarlet-b);color:var(--paper)}
-.player-box{position:absolute;left:128px;top:236px;width:1232px;height:693px;border-radius:12px;overflow:hidden;background:#000;box-shadow:0 0 0 6px rgba(143,176,255,.18)}
+.player-box{position:absolute;left:150px;top:144px;width:1621px;height:912px;border-radius:12px;overflow:hidden;background:#000;box-shadow:0 0 0 6px rgba(143,176,255,.18)}
 .player-box iframe,.player-box > div{width:100%;height:100%;border:0;display:block}
-.cues{position:absolute;left:1408px;top:236px;width:384px}
-.cues h3{font-size:40px;color:var(--sky);margin-bottom:22px}
-.cues ol{list-style:none;counter-reset:c}
-.cues li{counter-increment:c;font-size:30px;line-height:1.25;font-weight:500;color:var(--paper);padding:0 0 26px 62px;position:relative}
-.cues li::before{content:counter(c);position:absolute;left:0;top:-2px;width:44px;height:44px;border-radius:50%;background:var(--scarlet-b);color:var(--paper);font:700 26px/44px Oswald,sans-serif;text-align:center}
-.meta{margin-top:12px;font-size:24px;line-height:1.4;color:var(--mist)}
-.meta a{color:var(--sky)}
-.ctrls{position:absolute;left:128px;top:946px;display:flex;gap:14px}
-.ctrls button{font:600 24px Rubik,sans-serif;color:var(--navy);background:var(--ice);border:0;border-radius:999px;padding:10px 24px;cursor:pointer}
+.ctrls{display:flex;gap:10px}
+.ctrls button{font:600 24px Rubik,sans-serif;color:var(--navy);background:var(--ice);border:0;border-radius:999px;padding:8px 20px;cursor:pointer}
 .ctrls button.sel{background:var(--sky)}
 .ctrls button:focus-visible{outline:4px solid var(--coral);outline-offset:2px}
 
@@ -105,13 +100,13 @@ h2{font-size:72px}
 {
 const MEN='5nu-rZpAnSI', WOMEN='2lEGT4MvjHA';
 const clips=[
-  {key:'ree',name:'Andreas Fjorden Ree',bib:60,race:"Men's 10 km classic · Ruka 2026",vid:MEN,start:3828,end:3849,
+  {key:'ree',name:'Andreas Fjorden Ree',bib:60,race:"Men's 10 km classic · Ruka 2026",vid:MEN,start:3828,end:3867,
    view:'Side-on camera on the main climb, then head-on.',
    cues:['Hips forward over the glide ski','Kick leg extends fully behind','All in on one ski before the next kick']},
-  {key:'karlsson',name:'Frida Karlsson',bib:50,race:"Women's 10 km classic · Ruka 2026",vid:WOMEN,start:2864,end:2890,
+  {key:'karlsson',name:'Frida Karlsson',bib:50,race:"Women's 10 km classic · Ruka 2026",vid:WOMEN,start:2864,end:2903,
    view:'Head-on, then a three-quarter side angle on the climb.',
    cues:['Nose, knee, toe over the glide ski','Full weight transfer every stride','Upper body forward and quiet']},
-  {key:'andersson',name:'Ebba Andersson',bib:40,race:"Women's 10 km classic · Ruka 2026",vid:WOMEN,start:3350,end:3370,
+  {key:'andersson',name:'Ebba Andersson',bib:40,race:"Women's 10 km classic · Ruka 2026",vid:WOMEN,start:3350,end:3379,
    view:'Same climb, from a distance, then close and head-on.',
    cues:['Torso square and steady','Hips move ski to ski','Balanced on one ski at a time']}
 ];
@@ -138,15 +133,11 @@ stage.innerHTML=slides.map((s,i)=>{
   const c=s.c,half=s.rate<1;
   return `<section class="slide dark" data-i="${i}"><div class="stripe"></div>
     <div class="head fade"><div><p class="eyebrow">${c.race}</p><h2>${c.name} <span class="l2">#${c.bib}</span></h2></div>
-    <p class="speed ${half?'half':''}">${half?'½ speed':'Full speed'}</p></div>
-    <div class="player-box"><div id="p${i}"></div></div>
-    <div class="cues fade"><h3>Watch for</h3><ol>${c.cues.map(x=>`<li>${x}</li>`).join('')}</ol>
-    <p class="meta">${c.view}<br>Loops ${fmt(c.start)}–${fmt(c.end)} · <a href="https://www.youtube.com/watch?v=${c.vid}&t=${c.start}s" target="_blank" rel="noopener">Open on YouTube</a></p></div>
-    <div class="ctrls" data-i="${i}">
+    <div class="right"><div class="ctrls" data-i="${i}">
       <button data-a="toggle">Pause</button><button data-a="restart">Restart</button>
       <button data-r="1">1×</button><button data-r="0.5">½×</button><button data-r="0.25">¼×</button></div>
-    <p class="footer" style="left:760px;width:840px;text-align:right">SLP-CENT-SAV Nordic Skiing</p>
-    <img class="logo" src="logo-g.png" alt="SLP-CENT-SAV Nordic Skiing logo"></section>`;
+    <p class="speed ${half?'half':''}">${half?'½ speed':'Full speed'}</p></div></div>
+    <div class="player-box"><div id="p${i}"></div></div></section>`;
 }).join('');
 
 function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${s})`}
