@@ -55,14 +55,14 @@ h2{font-size:72px}
 /* clip slides */
 .head{position:absolute;left:150px;top:34px;width:1621px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
 .head .eyebrow{font-size:24px}
-.head h2{font-size:54px;margin-top:6px;white-space:nowrap}
+.head h2{font-size:52px;margin-top:6px;white-space:nowrap}
 .head .right{display:flex;align-items:center;gap:20px}
 .speed{font-family:Oswald,Impact,sans-serif;font-weight:700;font-size:34px;white-space:nowrap;text-transform:uppercase;padding:10px 32px;border-radius:999px;background:var(--ice);color:var(--navy)}
 .speed.half{background:var(--scarlet-b);color:var(--paper)}
 .player-box{position:absolute;left:150px;top:144px;width:1621px;height:912px;border-radius:12px;overflow:hidden;background:#000;box-shadow:0 0 0 6px rgba(143,176,255,.18)}
 .player-box iframe,.player-box > div{width:100%;height:100%;border:0;display:block}
-.ctrls{display:flex;gap:8px}
-.ctrls button{font:600 22px Rubik,sans-serif;color:var(--navy);background:var(--ice);border:0;border-radius:999px;padding:7px 15px;cursor:pointer;white-space:nowrap}
+.ctrls{display:flex;gap:6px}
+.ctrls button{font:600 21px Rubik,sans-serif;color:var(--navy);background:var(--ice);border:0;border-radius:999px;padding:7px 12px;cursor:pointer;white-space:nowrap}
 .ctrls button.step{background:var(--mist)}
 .ctrls button.sel{background:var(--sky)}
 .ctrls button:focus-visible{outline:4px solid var(--coral);outline-offset:2px}
@@ -123,7 +123,7 @@ stage.innerHTML=slides.map((s,i)=>{
     <div class="wrap fade"><p class="eyebrow">Technique · Film session</p>
     <h1>Shift your<br><span class="l2">weight</span></h1>
     <p class="lead">World Cup skiers at Ruka. Each clip loops at full speed, then at half speed. Watch how they are getting onto one ski.</p>
-    <div class="cta"><p class="big">4 clips · 2 speeds</p><p>Use ◀ ▶ or the arrow keys</p></div></div>
+    <div class="cta"><p class="big">4 clips · 2 speeds</p><p>◀ ▶ slides · K pause · J −10s · H −5s · , . frame step</p></div></div>
     <div class="lineup fade">${clips.map(c=>`<div><p class="big">${c.short||c.name.split(' ').slice(-1)[0]}${c.bib?` <span class="l2">#${c.bib}</span>`:''}</p><p>${c.race.split(' · ')[0]}</p></div>`).join('')}</div></section>`;
   if(s.type==='closing') return `<section class="slide light closing" data-i="${i}"><div class="stripe"></div>
     <div class="wrap fade"><div class="card"><img src="logo-e.png" alt="SLP-CENT-SAV Nordic Skiing logo"></div>
