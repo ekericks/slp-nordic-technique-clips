@@ -161,12 +161,12 @@ function startPlayer(i){
   const s=slides[i];if(s.type!=='clip'||!apiReady)return;
   const box=document.querySelector(`.slide[data-i="${i}"] .player-box`);
   box.innerHTML=`<div id="p${i}"></div>`;rate=s.rate;markRate(i);
-  player=new YT.Player('p'+i,{videoId:s.c.vid,playerVars:{start:s.c.start,autoplay:1,mute:1,controls:0,rel:0,playsinline:1,modestbranding:1,disablekb:1,iv_load_policy:3},
-    events:{onReady:e=>{e.target.mute();e.target.seekTo(s.c.start,true);e.target.setPlaybackRate(rate);e.target.playVideo();
+  player=new YT.Player('p'+i,{videoId:s.c.vid,playerVars:{start:s.c.start,autoplay:1,mute:1,controls:0,rel:0,playsinline:1,modestbranding:1,disablekb:1,iv_load_policy:3,cc_load_policy:0},
+    events:{onReady:e=>{window.slpPlayer=e.target;try{e.target.unloadModule('captions');e.target.unloadModule('cc')}catch(x){}e.target.mute();e.target.seekTo(s.c.start,true);e.target.setPlaybackRate(rate);e.target.playVideo();
       timer=setInterval(()=>{if(!player||!player.getCurrentTime)return;const t=player.getCurrentTime();
         if(t>=s.c.end||t<s.c.start-1){player.seekTo(s.c.start,true)}
         if(player.getPlaybackRate&&player.getPlaybackRate()!==rate)player.setPlaybackRate(rate)},200)},
-     onStateChange:e=>{if(e.data===0){player.seekTo(s.c.start,true);player.playVideo()}
+     onStateChange:e=>{if(e.data===1){try{player.unloadModule('captions');player.unloadModule('cc')}catch(x){}}if(e.data===0){player.seekTo(s.c.start,true);player.playVideo()}
        const b=document.querySelector(`.ctrls[data-i="${i}"] [data-a=toggle]`);if(b)b.textContent=e.data===2?'Play':'Pause'}}});
 }
 function show(i){
